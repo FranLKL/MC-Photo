@@ -1,5 +1,4 @@
 /* ============== 提瓦特星空 · 在线字体稳定版 ============== */
-/* ============== 提瓦特星空 · 最终稳定字体版 ============== */
 /* 先引入 Google Fonts 的 CSS，增加 fallback */
 @font-face {
     font-family: 'ZCOOL KuaiLe';
@@ -9,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 精准打击终极版 ============== */
+/* ============== 提瓦特星空 · 终极防失踪版 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -92,7 +91,7 @@ body::after {
 }
 
 /* =================================================================
-   🔥🔥🔥 精准打击：直接给 body 和原生的 header/galleries 动手术
+   🔥🔥🔥 精准定位：复活原生标题，并把它推到横幅下方
    ================================================================= */
 body {
   display: flex !important;
@@ -102,42 +101,27 @@ body {
   position: relative !important;
   background: transparent !important;
   margin: 0 !important;
-  /* 🚨 核心：给 body 加上 380px 的顶部内边距，让所有内容自然往下掉！ */
-  padding-top: 380px !important; 
+  padding: 0 !important; 
 }
 
-/* 隐藏原本的 header（那个带有 h1 的玩意儿） */
-header {
-  display: none !important;
-}
-
-/* 把原本的 h1 标题直接变成绝对定位，强行挪到横幅下方 */
-body > header h1 {
-  display: none !important; /* 彻底隐藏原生的 h1 */
-}
-body::after {
-  /* 如果之前的 after 用了横幅，这里其实已经被占用了。
-     我们换个思路，用 ::selection 之类的技巧？不行。
-     我们在 body 的最前面插入一个新的 h1 替代。 */
-}
-
-/* 我们用最顶级的伪元素来写标题，因为原生的被隐藏在 header 里了 */
-main, .container, #content, body > div:not(#videos) {
-  /* 其实是空的，但为了兼容性占位 */
-}
-
-/* 因为原生结构没有 main，我们把所有样式直接挂到 body 上，并利用 flex 排列 */
-
-/* 标题：用 body 的一个伪元素来实现，或者直接改 header 的样式 */
+/* 🎯 复活 header 并且强行把它移动到横幅下方 */
 header {
   display: block !important;
   width: 100% !important;
   position: absolute !important;
-  top: 400px !important; /* 强行放到 400px 的位置，也就是横幅下面 */
+  top: 400px !important; /* 精确下降到横幅边缘下方 */
   z-index: 20 !important;
   text-align: center !important;
+  pointer-events: none !important; /* 让鼠标穿透，不影响点击 */
 }
 
+/* 给里面的 a 标签恢复可点击 */
+header a {
+  pointer-events: auto !important;
+  text-decoration: none !important;
+}
+
+/* 🎯 激活原生的大标题 */
 header h1 {
   display: block !important;
   font-size: 52px !important; 
@@ -154,9 +138,9 @@ header h1 {
 }
 @keyframes shine { 0% { background-position: 0 center; } 100% { background-position: 200% center; } }
 
-/* 把 galleries 强行推下来，避免它挡住标题 */
+/* 🎯 把卡片列表推下来，给标题留出足够位置 */
 ul#galleries {
-  margin-top: 480px !important; /* 给标题留出足够的位置 */
+  margin-top: 520px !important; /* 从 180px 加大到 520px，让卡片排在标题下方 */
   display: flex !important; 
   flex-wrap: wrap !important; 
   justify-content: center !important;
@@ -166,20 +150,23 @@ ul#galleries {
   max-width: 1100px !important; 
   margin-left: auto !important;
   margin-right: auto !important;
+  position: relative !important;
+  z-index: 10 !important;
 }
 
-/* 欢迎语：直接插在 galleries 上面 */
+/* 🎯 补充欢迎语（放在标题和卡片之间） */
 ul#galleries::before {
   content: "✨ 提瓦特的星空永远有你的位置 ✨" !important;
+  position: absolute !important;
+  top: -60px !important; /* 紧贴在卡片列表上方 */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 100vw !important;
   display: block !important; 
   text-align: center !important; 
   font-size: 18px !important;
   color: var(--text-light) !important; 
-  margin: 0 0 30px !important; 
   letter-spacing: 2px !important;
-  width: 100% !important;
-  position: absolute !important;
-  top: 460px !important; /* 贴在 galleries 上面 */
 }
 
 /* 剩下的卡片样式保留 */
@@ -273,12 +260,11 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 
 /* 手机端适配 */
 @media (max-width: 768px) {
-  body { padding-top: 240px !important; }
-  header { top: 260px !important; }
-  ul#galleries { margin-top: 340px !important; }
-  ul#galleries::before { top: 320px !important; }
-  body::before, body::after { height: 220px !important; }
+  header { top: 240px !important; }
   header h1 { font-size: 36px !important; }
+  ul#galleries { margin-top: 340px !important; }
+  ul#galleries::before { top: -40px !important; }
+  body::before, body::after { height: 220px !important; }
   ul#galleries > li { width: 100% !important; }
   ul#media, main > ul.grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; gap: 12px !important; }
   ul#media > li, main > ul.grid > li { height: 160px !important; }
