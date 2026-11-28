@@ -8,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 终极防失踪版 ============== */
+/* ============== 提瓦特星空 · 完美排队终极版 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -109,13 +109,12 @@ header {
   display: block !important;
   width: 100% !important;
   position: absolute !important;
-  top: 400px !important; /* 精确下降到横幅边缘下方 */
+  top: 400px !important; 
   z-index: 20 !important;
   text-align: center !important;
-  pointer-events: none !important; /* 让鼠标穿透，不影响点击 */
+  pointer-events: none !important; 
 }
 
-/* 给里面的 a 标签恢复可点击 */
 header a {
   pointer-events: auto !important;
   text-decoration: none !important;
@@ -140,7 +139,7 @@ header h1 {
 
 /* 🎯 把卡片列表推下来，给标题留出足够位置 */
 ul#galleries {
-  margin-top: 520px !important; /* 从 180px 加大到 520px，让卡片排在标题下方 */
+  margin-top: 520px !important; 
   display: flex !important; 
   flex-wrap: wrap !important; 
   justify-content: center !important;
@@ -154,11 +153,11 @@ ul#galleries {
   z-index: 10 !important;
 }
 
-/* 🎯 补充欢迎语（放在标题和卡片之间） */
+/* 🎯 欢迎语：重新精确定位，在标题下方，卡片上方 */
 ul#galleries::before {
   content: "✨ 提瓦特的星空永远有你的位置 ✨" !important;
   position: absolute !important;
-  top: -60px !important; /* 紧贴在卡片列表上方 */
+  top: -60px !important; /* 往上移动 60px，远离卡片，靠近标题 */
   left: 50% !important;
   transform: translateX(-50%) !important;
   width: 100vw !important;
