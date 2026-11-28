@@ -8,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 完美排队终极版 ============== */
+/* ============== 提瓦特星空 · 绝对隔离阵法 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -91,7 +91,7 @@ body::after {
 }
 
 /* =================================================================
-   🔥🔥🔥 精准定位：复活原生标题，并把它推到横幅下方
+   🔥🔥🔥 核心布局：让页面变成一个巨大的相对定位容器
    ================================================================= */
 body {
   display: flex !important;
@@ -102,25 +102,24 @@ body {
   background: transparent !important;
   margin: 0 !important;
   padding: 0 !important; 
+  min-height: 100vh !important;
 }
 
-/* 🎯 复活 header 并且强行把它移动到横幅下方 */
+/* 🎯 标题区：绝对定位在 400px 处 */
 header {
   display: block !important;
   width: 100% !important;
   position: absolute !important;
   top: 400px !important; 
+  left: 0 !important;
   z-index: 20 !important;
   text-align: center !important;
-  pointer-events: none !important; 
 }
 
 header a {
-  pointer-events: auto !important;
   text-decoration: none !important;
 }
 
-/* 🎯 激活原生的大标题 */
 header h1 {
   display: block !important;
   font-size: 52px !important; 
@@ -137,9 +136,12 @@ header h1 {
 }
 @keyframes shine { 0% { background-position: 0 center; } 100% { background-position: 200% center; } }
 
-/* 🎯 把卡片列表推下来，给标题留出足够位置 */
+/* 🎯 卡片区和欢迎语区：绝对定位在 500px 处 */
 ul#galleries {
-  margin-top: 520px !important; 
+  position: absolute !important;
+  top: 520px !important; /* 比标题低，完美错开 */
+  left: 0 !important;
+  width: 100% !important;
   display: flex !important; 
   flex-wrap: wrap !important; 
   justify-content: center !important;
@@ -147,17 +149,15 @@ ul#galleries {
   padding: 0 !important; 
   list-style: none !important; 
   max-width: 1100px !important; 
-  margin-left: auto !important;
-  margin-right: auto !important;
-  position: relative !important;
+  margin: 0 auto !important;
   z-index: 10 !important;
 }
 
-/* 🎯 欢迎语：重新精确定位，在标题下方，卡片上方 */
+/* 欢迎语：紧贴着卡片区上方 */
 ul#galleries::before {
   content: "✨ 提瓦特的星空永远有你的位置 ✨" !important;
   position: absolute !important;
-  top: -60px !important; /* 往上移动 60px，远离卡片，靠近标题 */
+  top: -40px !important; /* 在卡片正上方，不会碰到标题 */
   left: 50% !important;
   transform: translateX(-50%) !important;
   width: 100vw !important;
@@ -208,6 +208,22 @@ ul#galleries > li > a ul.grid li:first-child img {
   width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; transition: transform 0.6s ease !important;
 }
 
+/* 让页脚正常显示在最底下（因为绝对定位脱离了文档流，这里给 footer 留足空间） */
+footer, .footer { 
+  text-align: center !important; 
+  padding: 40px 20px 30px !important; 
+  color: var(--text-light) !important; 
+  font-size: 18px !important; 
+  letter-spacing: 1px !important; 
+  width: 100% !important; 
+  position: absolute !important;
+  bottom: -150px !important; /* 把页脚踢到很下面 */
+}
+/* 给 body 底部强行撑出一个空间，防止页脚被切断 */
+body {
+  padding-bottom: 200px !important; 
+}
+
 /* 子相册的样式保留 */
 ul#media, main > ul.grid {
   display: grid !important;
@@ -251,8 +267,7 @@ ul#media > li:hover img, main > ul.grid > li:hover img {
   transform: scale(1.08) !important;
 }
 
-/* 页脚 & 滚动条 */
-footer, .footer { text-align: center !important; padding: 40px 20px 30px !important; color: var(--text-light) !important; font-size: 18px !important; letter-spacing: 1px !important; width: 100% !important; }
+/* 滚动条 */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FB7299, #00A1D6) !important; border-radius: 4px; }
 ::-webkit-scrollbar-track { background: #F7F8FA; }
@@ -261,7 +276,7 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 @media (max-width: 768px) {
   header { top: 240px !important; }
   header h1 { font-size: 36px !important; }
-  ul#galleries { margin-top: 340px !important; }
+  ul#galleries { top: 340px !important; }
   ul#galleries::before { top: -40px !important; }
   body::before, body::after { height: 220px !important; }
   ul#galleries > li { width: 100% !important; }
