@@ -8,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 绝对隔离阵法 ============== */
+/* ============== 提瓦特星空 · 绝对不散架终极隔离版 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -91,7 +91,7 @@ body::after {
 }
 
 /* =================================================================
-   🔥🔥🔥 核心布局：让页面变成一个巨大的相对定位容器
+   🔥🔥🔥 核心修复：利用隐形墙 + 标准文档流排布
    ================================================================= */
 body {
   display: flex !important;
@@ -102,18 +102,16 @@ body {
   background: transparent !important;
   margin: 0 !important;
   padding: 0 !important; 
-  min-height: 100vh !important;
 }
 
-/* 🎯 标题区：绝对定位在 400px 处 */
+/* 🎯 复活 header 并使用 margin 强行推开 */
 header {
   display: block !important;
   width: 100% !important;
-  position: absolute !important;
-  top: 400px !important; 
-  left: 0 !important;
-  z-index: 20 !important;
+  margin-top: 420px !important; /* 强行从顶部推开 420px */
   text-align: center !important;
+  position: relative !important;
+  z-index: 20 !important;
 }
 
 header a {
@@ -136,12 +134,9 @@ header h1 {
 }
 @keyframes shine { 0% { background-position: 0 center; } 100% { background-position: 200% center; } }
 
-/* 🎯 卡片区和欢迎语区：绝对定位在 500px 处 */
+/* 🎯 欢迎语：我们直接把画廊的顶部 margin 撑大 */
 ul#galleries {
-  position: absolute !important;
-  top: 520px !important; /* 比标题低，完美错开 */
-  left: 0 !important;
-  width: 100% !important;
+  margin-top: 80px !important; /* 与标题拉开 80px 的距离 */
   display: flex !important; 
   flex-wrap: wrap !important; 
   justify-content: center !important;
@@ -149,15 +144,17 @@ ul#galleries {
   padding: 0 !important; 
   list-style: none !important; 
   max-width: 1100px !important; 
-  margin: 0 auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  position: relative !important;
   z-index: 10 !important;
 }
 
-/* 欢迎语：紧贴着卡片区上方 */
+/* 🎯 欢迎语绝对定位在卡片上方，完美卡在标题和卡片中间 */
 ul#galleries::before {
   content: "✨ 提瓦特的星空永远有你的位置 ✨" !important;
   position: absolute !important;
-  top: -40px !important; /* 在卡片正上方，不会碰到标题 */
+  top: -45px !important; 
   left: 50% !important;
   transform: translateX(-50%) !important;
   width: 100vw !important;
@@ -208,22 +205,6 @@ ul#galleries > li > a ul.grid li:first-child img {
   width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; transition: transform 0.6s ease !important;
 }
 
-/* 让页脚正常显示在最底下（因为绝对定位脱离了文档流，这里给 footer 留足空间） */
-footer, .footer { 
-  text-align: center !important; 
-  padding: 40px 20px 30px !important; 
-  color: var(--text-light) !important; 
-  font-size: 18px !important; 
-  letter-spacing: 1px !important; 
-  width: 100% !important; 
-  position: absolute !important;
-  bottom: -150px !important; /* 把页脚踢到很下面 */
-}
-/* 给 body 底部强行撑出一个空间，防止页脚被切断 */
-body {
-  padding-bottom: 200px !important; 
-}
-
 /* 子相册的样式保留 */
 ul#media, main > ul.grid {
   display: grid !important;
@@ -267,17 +248,18 @@ ul#media > li:hover img, main > ul.grid > li:hover img {
   transform: scale(1.08) !important;
 }
 
-/* 滚动条 */
+/* 页脚 & 滚动条 */
+footer, .footer { text-align: center !important; padding: 40px 20px 30px !important; color: var(--text-light) !important; font-size: 18px !important; letter-spacing: 1px !important; width: 100% !important; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FB7299, #00A1D6) !important; border-radius: 4px; }
 ::-webkit-scrollbar-track { background: #F7F8FA; }
 
 /* 手机端适配 */
 @media (max-width: 768px) {
-  header { top: 240px !important; }
+  header { margin-top: 260px !important; }
   header h1 { font-size: 36px !important; }
-  ul#galleries { top: 340px !important; }
-  ul#galleries::before { top: -40px !important; }
+  ul#galleries { margin-top: 60px !important; }
+  ul#galleries::before { top: -35px !important; font-size: 14px !important; }
   body::before, body::after { height: 220px !important; }
   ul#galleries > li { width: 100% !important; }
   ul#media, main > ul.grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important; gap: 12px !important; }
