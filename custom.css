@@ -8,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 绝对不散架终极隔离版 ============== */
+/* ============== 提瓦特星空 · 二次元导航栏版 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -91,7 +91,7 @@ body::after {
 }
 
 /* =================================================================
-   🔥🔥🔥 核心修复：利用隐形墙 + 标准文档流排布
+   🔥🔥🔥 核心布局
    ================================================================= */
 body {
   display: flex !important;
@@ -104,19 +104,16 @@ body {
   padding: 0 !important; 
 }
 
-/* 🎯 复活 header 并使用 margin 强行推开 */
 header {
   display: block !important;
   width: 100% !important;
-  margin-top: 420px !important; /* 强行从顶部推开 420px */
+  margin-top: 420px !important; 
   text-align: center !important;
   position: relative !important;
   z-index: 20 !important;
 }
 
-header a {
-  text-decoration: none !important;
-}
+header a { text-decoration: none !important; }
 
 header h1 {
   display: block !important;
@@ -134,9 +131,51 @@ header h1 {
 }
 @keyframes shine { 0% { background-position: 0 center; } 100% { background-position: 200% center; } }
 
-/* 🎯 欢迎语：我们直接把画廊的顶部 margin 撑大 */
+/* =================================================================
+   🎯 美化导航栏（干掉死板方块！）
+   ================================================================= */
+nav.breadcrumbs {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 30px 0 30px 0 !important; /* 给上下留出呼吸感 */
+  padding: 0 !important;
+  z-index: 20 !important;
+}
+
+/* 面包屑按钮本体 */
+a.breadcrumb-item {
+  background: rgba(255, 255, 255, 0.6) !important; /* 冰淇淋白底 */
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  color: var(--primary) !important; /* 文字变成粉色 */
+  padding: 6px 16px !important;
+  border-radius: 20px !important; /* 圆角 */
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 4px 15px rgba(251, 114, 153, 0.1) !important;
+  text-decoration: none !important;
+  font-size: 16px !important;
+  transition: all 0.3s ease !important;
+}
+
+a.breadcrumb-item:hover {
+  background: var(--primary) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(251, 114, 153, 0.3) !important;
+}
+
+/* 中间那个 "/" 符号 */
+nav.breadcrumbs {
+  color: var(--text-light) !important;
+}
+
+/* =================================================================
+   🎯 卡片列表与欢迎语
+   ================================================================= */
 ul#galleries {
-  margin-top: 80px !important; /* 与标题拉开 80px 的距离 */
+  margin-top: 20px !important;
   display: flex !important; 
   flex-wrap: wrap !important; 
   justify-content: center !important;
@@ -150,7 +189,6 @@ ul#galleries {
   z-index: 10 !important;
 }
 
-/* 🎯 欢迎语绝对定位在卡片上方，完美卡在标题和卡片中间 */
 ul#galleries::before {
   content: "✨ 提瓦特的星空永远有你的位置 ✨" !important;
   position: absolute !important;
@@ -165,7 +203,6 @@ ul#galleries::before {
   letter-spacing: 2px !important;
 }
 
-/* 剩下的卡片样式保留 */
 ul#galleries > li {
   width: 380px !important; 
   list-style: none !important; 
@@ -258,7 +295,7 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 @media (max-width: 768px) {
   header { margin-top: 260px !important; }
   header h1 { font-size: 36px !important; }
-  ul#galleries { margin-top: 60px !important; }
+  ul#galleries { margin-top: 20px !important; }
   ul#galleries::before { top: -35px !important; font-size: 14px !important; }
   body::before, body::after { height: 220px !important; }
   ul#galleries > li { width: 100% !important; }
