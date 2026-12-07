@@ -2,7 +2,7 @@
   "input": "./gallery",
   "output": "./build_output",
   "title": "我们的时光相册",
-  "sort-albums-by": "title",
+  "sort-albums-by": "date",
   "sort-media-by": "filename",
   "download-photos": "copy",
   "cleanup": true,
