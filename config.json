@@ -12,6 +12,5 @@
   "css": "./custom.css",
   "footer": "一段冒险，一段故事，一段友情o(*￣▽￣*)ブ",
   "usage-stats": false,
-  "locale": "zh-CN",
-  "script": "<script>document.addEventListener('DOMContentLoaded',()=>{document.body.addEventListener('click',()=>{document.body.classList.add('door-open');});});</script>"
+  "locale": "zh-CN"
 }
