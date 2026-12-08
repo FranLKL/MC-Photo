@@ -8,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 终极电影序幕版 ============== */
+/* ============== 提瓦特星空 · 无Bug电影开场版 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -51,7 +51,7 @@ html::before {
 }
 
 /* =================================================================
-   🚨 提瓦特影院大门：双图无限交替轮播
+   🚨 提瓦特影院大门：固定双图无限交替轮播
    ================================================================= */
 body::after {
   content: '' !important;
@@ -192,18 +192,17 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 终极电影序幕：不会糊的纯白发光版（仅首页有效）
+   🎬 终极电影序幕：真正能淡出的魔法版（仅首页）
    ================================================================= */
 body::before {
   content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
   position: fixed !important;
   top: 0 !important; left: 0 !important;
   width: 100vw !important; height: 100vh !important;
-  background: #0d0e15 !important; /* 深邃星空底 */
+  background: #0d0e15 !important;
   
-  /* 🚨 放弃花里胡哨的渐变，直接用纯白发光！ */
   color: #FFFFFF !important; 
-  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8), 0 0 40px rgba(251, 114, 153, 0.4) !important;
+  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important;
   
   display: flex !important;
   justify-content: center !important;
@@ -216,18 +215,20 @@ body::before {
   z-index: 100000 !important; 
   pointer-events: none !important;
   
-  display: none !important;
+  /* 🚨 核心修复：用 opacity 配合动画实现完美过渡 */
+  opacity: 0;
+  animation: fadeInOutCurtain 4.5s ease-in-out forwards !important;
 }
 
 /* 精准只在主页触发 */
 body:has(#galleries > li)::before {
   display: flex !important;
-  animation: curtainOpen 1.5s ease-in-out 3s forwards !important;
 }
 
-/* 黑幕拉开的动画 */
-@keyframes curtainOpen {
-  0% { transform: translateY(0); opacity: 1; }
-  99% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-100%); opacity: 0; }
+/* 动画：出现 -> 停留 -> 淡出 */
+@keyframes fadeInOutCurtain {
+  0% { opacity: 0; }
+  10% { opacity: 1; } /* 第一秒黑幕浮现 */
+  70% { opacity: 1; } /* 停留到第三秒 */
+  100% { opacity: 0; visibility: hidden; } /* 最后 1.5 秒彻底淡出 */
 }
