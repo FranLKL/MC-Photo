@@ -303,3 +303,56 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
   ul#media > li, main > ul.grid > li { height: 160px !important; }
   ul#galleries > li > a ul.grid { height: 200px !important; }
 }
+
+/* =================================================================
+   🎬 提瓦特星空 · 电影级开场动画
+   ================================================================= */
+
+/* 1. 全屏黑幕遮罩层（这就是拉开的窗帘） */
+html::after {
+  content: '' !important;
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  background: #0f111a !important; /* 深邃的星空底色 */
+  z-index: 99999 !important; /* 绝对的最高层 */
+  pointer-events: none !important;
+  
+  /* 动画：先停顿 4 秒，然后用 1.5 秒像大幕一样向上下拉开 */
+  animation: curtainOpen 1.5s ease-in-out 4s forwards !important;
+}
+
+/* 2. 流星与文字浮现 */
+body::before {
+  content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
+  position: fixed !important;
+  top: 50% !important; left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  font-size: 28px !important;
+  font-weight: bold !important;
+  color: #FB7299 !important; /* 文字用品牌粉 */
+  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important; /* 发光特效 */
+  letter-spacing: 4px !important;
+  z-index: 100000 !important; /* 比黑幕还要高一层 */
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  
+  /* 动画：文字淡入淡出 */
+  opacity: 0;
+  animation: fadeInOutText 4s ease-in-out forwards !important;
+}
+
+/* 3. 动画关键帧定义 */
+/* 文字淡入淡出：0-1秒出现，3-4秒消失 */
+@keyframes fadeInOutText {
+  0% { opacity: 0; transform: translate(-50%, -40%); }
+  25% { opacity: 1; transform: translate(-50%, -50%); }
+  75% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, -60%); }
+}
+
+/* 窗帘拉开效果：从 top:0 height:100% 变成 top:0 height:0% */
+@keyframes curtainOpen {
+  0% { clip-path: inset(0 0 0 0); } /* 完整遮罩 */
+  100% { clip-path: inset(0 0 100% 0); } /* 从下往上收起到顶部 */
+}
