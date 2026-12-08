@@ -322,33 +322,49 @@ html::after {
   animation: curtainOpen 1.5s ease-in-out 4s forwards !important;
 }
 
-/* 2. 流星与文字浮现 */
+/* 2. 流星与文字浮现（终极居中+渐变版） */
 body::before {
   content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
   position: fixed !important;
-  top: 50% !important; left: 50% !important;
+  top: 50% !important; 
+  left: 50% !important;
   transform: translate(-50%, -50%) !important;
-  font-size: 28px !important;
-  font-weight: bold !important;
-  color: #FB7299 !important; /* 文字用品牌粉 */
-  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important; /* 发光特效 */
-  letter-spacing: 4px !important;
-  z-index: 100000 !important; /* 比黑幕还要高一层 */
+  
+  /* 强制居中，且无视屏幕宽度 */
+  width: 100vw !important;
+  text-align: center !important; 
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  
+  /* 电脑端字体变大，用 clamp 动态适配手机和电脑 */
+  font-size: clamp(20px, 4vw, 42px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 6px !important;
   white-space: nowrap !important;
+  
+  /* 💖 蓝粉渐变色特效 */
+  background: linear-gradient(90deg, #00A1D6, #FB7299, #00A1D6) !important;
+  background-size: 200% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 0 15px rgba(251, 114, 153, 0.6)) !important; 
+  /* 加了粉色发光晕影，比纯文字高级多了 */
+  
+  z-index: 100000 !important; 
   pointer-events: none !important;
   
-  /* 动画：文字淡入淡出 */
   opacity: 0;
   animation: fadeInOutText 4s ease-in-out forwards !important;
 }
 
-/* 3. 动画关键帧定义 */
-/* 文字淡入淡出：0-1秒出现，3-4秒消失 */
+/* 动画关键帧：配合渐变色保持居中 */
 @keyframes fadeInOutText {
-  0% { opacity: 0; transform: translate(-50%, -40%); }
-  25% { opacity: 1; transform: translate(-50%, -50%); }
-  75% { opacity: 1; transform: translate(-50%, -50%); }
-  100% { opacity: 0; transform: translate(-50%, -60%); }
+  0% { opacity: 0; transform: translate(-50%, -40%) scale(0.9); }
+  25% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(1.1); }
 }
 
 /* 窗帘拉开效果：从 top:0 height:100% 变成 top:0 height:0% */
