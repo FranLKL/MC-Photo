@@ -176,14 +176,17 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 终极电影序幕（点击开启 + 纯正黑幕）
+   🎬 终极电影序幕（body 强控版，绝对能点开！）
    ================================================================= */
-/* 1. 隐藏的按钮，用来触发 JS */
-#videos::before {
-  content: "🚪 点击进入我的时光相册";
+
+/* 1. 用 body 的伪元素画黑幕和文字 */
+body::before {
+  content: "🚪 点击进入我的时光相册" !important;
   position: fixed !important;
-  top: 0; left: 0; width: 100vw !important; height: 100vh !important;
-  background: #0f111a !important; /* 黑底 */
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  background: #0f111a !important; /* 纯正黑幕 */
+  
   color: #FFFFFF !important;
   display: flex !important;
   justify-content: center !important;
@@ -191,18 +194,16 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
   font-size: 28px !important;
   font-weight: bold !important;
   letter-spacing: 4px !important;
-  z-index: 1000000 !important;
+  
+  z-index: 9999999 !important; /* 层级拉满 */
   cursor: pointer !important;
   pointer-events: auto !important;
   transition: transform 1s ease-in-out, opacity 1s ease-in-out !important;
 }
 
-/* 用 JS 给他加上打开状态，实现大幕上拉 */
-#videos.door-open::before {
+/* 2. 当 body 加上 .door-open 类名时，黑幕向上拉起 */
+body.door-open::before {
   transform: translateY(-100%) !important;
   opacity: 0 !important;
-  pointer-events: none !important;
+  pointer-events: none !important; /* 拉上去后让鼠标穿透 */
 }
-
-/* 隐藏掉原本的 #videos 播放器，防止它挡着 */
-#videos audio { display: none !important; }
