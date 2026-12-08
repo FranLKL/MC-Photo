@@ -12,5 +12,6 @@
   "css": "./custom.css",
   "footer": "一段冒险，一段故事，一段友情o(*￣▽￣*)ブ",
   "usage-stats": false,
-  "locale": "zh-CN"
+  "locale": "zh-CN",
+  "script": "<script>document.addEventListener('DOMContentLoaded',()=>{if(!sessionStorage.getItem('introPlayed')){document.body.setAttribute('data-intro','play');sessionStorage.setItem('introPlayed','true');}});</script>"
 }
