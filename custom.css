@@ -176,34 +176,50 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 终极电影序幕（body 强控版，绝对能点开！）
+   🎬 终极电影序幕（纯 CSS 自动拉开，首页专属版）
    ================================================================= */
 
-/* 1. 用 body 的伪元素画黑幕和文字 */
+/* 默认情况下，子相册没有黑幕 */
 body::before {
-  content: "🚪 点击进入我的时光相册" !important;
+  content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
   position: fixed !important;
   top: 0 !important; left: 0 !important;
   width: 100vw !important; height: 100vh !important;
   background: #0f111a !important; /* 纯正黑幕 */
   
-  color: #FFFFFF !important;
+  color: transparent !important; 
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  font-size: 28px !important;
-  font-weight: bold !important;
-  letter-spacing: 4px !important;
+  font-size: clamp(24px, 5vw, 48px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 6px !important;
+  white-space: nowrap !important;
   
-  z-index: 9999999 !important; /* 层级拉满 */
-  cursor: pointer !important;
-  pointer-events: auto !important;
-  transition: transform 1s ease-in-out, opacity 1s ease-in-out !important;
+  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important;
+  
+  z-index: 100000 !important; 
+  pointer-events: none !important;
+  
+  /* 关键：默认隐藏，只有在特定条件下才播放 */
+  display: none !important;
 }
 
-/* 2. 当 body 加上 .door-open 类名时，黑幕向上拉起 */
-body.door-open::before {
-  transform: translateY(-100%) !important;
-  opacity: 0 !important;
-  pointer-events: none !important; /* 拉上去后让鼠标穿透 */
+/* 
+   🚨 核心魔法：只有当页面包含画廊（即主页）时，才显示黑幕并播放动画！
+   在子相册中，ul#galleries 是空的，所以不会触发！
+*/
+body:has(#galleries > li)::before {
+  display: flex !important;
+  animation: curtainOpen 1.5s ease-in-out 3s forwards !important;
+}
+
+/* 动画：停顿 3 秒，然后黑幕向上退出（1.5秒） */
+@keyframes curtainOpen {
+  0% { transform: translateY(0); }
+  99% { transform: translateY(0); }
+  100% { transform: translateY(-100%); opacity: 0; }
 }
