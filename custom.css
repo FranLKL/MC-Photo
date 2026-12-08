@@ -8,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 终极黑幕电影版 ============== */
+/* ============== 提瓦特星空 · 电影序幕终极版 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -39,12 +39,10 @@ html::before {
   z-index: -3 !important; 
   pointer-events: none !important;
   transform: scale(1.05);
-  
   background-image: 
     radial-gradient(circle at 15% 30%, rgba(255, 180, 190, 0.4) 0%, transparent 40%),
     radial-gradient(circle at 85% 70%, rgba(160, 220, 255, 0.4) 0%, transparent 40%),
     linear-gradient(135deg, #FDF2F7 0%, #FFF0F2 100%);
-  
   animation: floatGlow 15s ease-in-out infinite alternate !important;
 }
 @keyframes floatGlow {
@@ -69,57 +67,13 @@ body::after {
   mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%) !important;
   animation: bannerFade 10s infinite ease-in-out !important;
 }
-
 @keyframes bannerFade {
   0%, 45% { opacity: 1; }
   55%, 100% { opacity: 0; }
 }
 
 /* =================================================================
-   🎬 电影开场黑幕（核心特效！）
-   ================================================================= */
-body::before {
-  content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
-  position: fixed !important;
-  top: 0 !important; left: 0 !important;
-  width: 100vw !important; height: 100vh !important;
-  
-  /* 黑幕底色 */
-  background: #0f111a !important;
-  color: transparent !important; /* 把原本的文字颜色隐藏 */
-  
-  /* 用渐变文字代替原本的文字 */
-  background-clip: text !important;
-  -webkit-background-clip: text !important;
-  
-  /* 让文字居中 */
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  font-size: clamp(24px, 5vw, 48px) !important;
-  font-weight: 800 !important;
-  letter-spacing: 6px !important;
-  white-space: nowrap !important;
-  
-  /* 特效：文字用蓝粉渐变发光 */
-  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important;
-  
-  z-index: 100000 !important; 
-  pointer-events: none !important;
-  
-  /* 动画：先停顿 4 秒，然后黑幕向下退场（1.5秒） */
-  animation: curtainOpen 1.5s ease-in-out 4s forwards !important;
-}
-
-/* 开场文字的淡入淡出（3秒后文字消失，黑幕才开始拉开） */
-@keyframes curtainOpen {
-  0% { transform: translateY(0); opacity: 1; }
-  99% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-100%); opacity: 0; }
-}
-
-/* =================================================================
-   🔥🔥🔥 核心布局（完美排版）
+   🔥🔥🔥 核心布局
    ================================================================= */
 body {
   display: flex !important;
@@ -140,9 +94,7 @@ header {
   position: relative !important;
   z-index: 20 !important;
 }
-
 header a { text-decoration: none !important; }
-
 header h1 {
   display: block !important;
   font-size: 52px !important; 
@@ -162,16 +114,7 @@ header h1 {
 /* =================================================================
    🎯 美化导航栏
    ================================================================= */
-nav.breadcrumbs {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 10px !important;
-  margin: 30px 0 30px 0 !important;
-  padding: 0 !important;
-  z-index: 20 !important;
-}
-
+nav.breadcrumbs { display: flex !important; justify-content: center !important; align-items: center !important; gap: 10px !important; margin: 30px 0 30px 0 !important; padding: 0 !important; z-index: 20 !important; }
 a.breadcrumb-item {
   background: rgba(255, 255, 255, 0.6) !important; 
   backdrop-filter: blur(10px) !important;
@@ -185,129 +128,33 @@ a.breadcrumb-item {
   font-size: 16px !important;
   transition: all 0.3s ease !important;
 }
-
-a.breadcrumb-item:hover {
-  background: var(--primary) !important;
-  color: #FFFFFF !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(251, 114, 153, 0.3) !important;
-}
-
+a.breadcrumb-item:hover { background: var(--primary) !important; color: #FFFFFF !important; transform: translateY(-2px) !important; box-shadow: 0 6px 20px rgba(251, 114, 153, 0.3) !important; }
 nav.breadcrumbs { color: var(--text-light) !important; }
 
 /* =================================================================
    🎯 卡片列表与欢迎语
    ================================================================= */
-ul#galleries {
-  margin-top: 20px !important;
-  display: flex !important; 
-  flex-wrap: wrap !important; 
-  justify-content: center !important;
-  gap: 30px !important; 
-  padding: 0 !important; 
-  list-style: none !important; 
-  max-width: 1100px !important; 
-  margin-left: auto !important;
-  margin-right: auto !important;
-  position: relative !important;
-  z-index: 10 !important;
-}
-
+ul#galleries { margin-top: 20px !important; display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 30px !important; padding: 0 !important; list-style: none !important; max-width: 1100px !important; margin-left: auto !important; margin-right: auto !important; position: relative !important; z-index: 10 !important; }
 ul#galleries::before {
-  content: "✨ 提瓦特的星空永远有你的位置 ✨" !important;
-  position: absolute !important;
-  top: -45px !important; 
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 100vw !important;
-  display: block !important; 
-  text-align: center !important; 
-  font-size: 18px !important;
-  color: var(--text-light) !important; 
-  letter-spacing: 2px !important;
+  content: "✨ 提瓦特的星空永远有你的位置 ✨" !important; position: absolute !important; top: -45px !important; left: 50% !important; transform: translateX(-50%) !important; width: 100vw !important; display: block !important; text-align: center !important; font-size: 18px !important; color: var(--text-light) !important; letter-spacing: 2px !important;
 }
-
-ul#galleries > li {
-  width: 380px !important; 
-  list-style: none !important; 
-  margin: 0 !important;
-}
-
+ul#galleries > li { width: 380px !important; list-style: none !important; margin: 0 !important; }
 ul#galleries > li > a {
-  display: block !important; 
-  background: rgba(255, 255, 255, 0.65) !important; 
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  padding: 25px !important;
-  border-radius: var(--radius) !important; 
-  border: 1px solid rgba(255, 255, 255, 0.8) !important;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.07) !important;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important; 
-  text-decoration: none !important; 
-  height: 100% !important; 
-  box-sizing: border-box !important; 
-  position: relative !important;
+  display: block !important; background: rgba(255, 255, 255, 0.65) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; padding: 25px !important; border-radius: var(--radius) !important; border: 1px solid rgba(255, 255, 255, 0.8) !important; box-shadow: 0 8px 32px rgba(31, 38, 135, 0.07) !important; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important; text-decoration: none !important; height: 100% !important; box-sizing: border-box !important; position: relative !important;
 }
-
-ul#galleries > li > a:hover {
-  transform: translateY(-8px) scale(1.02) !important; 
-  background: linear-gradient(135deg, rgba(253, 242, 247, 0.9), rgba(232, 244, 255, 0.9)) !important;
-  box-shadow: 0 15px 40px rgba(251, 114, 153, 0.3) !important;
-  border-color: var(--primary) !important;
-}
-
-ul#galleries > li > a ul.grid {
-  display: block !important; border-radius: 12px !important; overflow: hidden !important; margin-top: 15px !important; 
-  height: 280px !important; width: 100% !important;
-}
+ul#galleries > li > a:hover { transform: translateY(-8px) scale(1.02) !important; background: linear-gradient(135deg, rgba(253, 242, 247, 0.9), rgba(232, 244, 255, 0.9)) !important; box-shadow: 0 15px 40px rgba(251, 114, 153, 0.3) !important; border-color: var(--primary) !important; }
+ul#galleries > li > a ul.grid { display: block !important; border-radius: 12px !important; overflow: hidden !important; margin-top: 15px !important; height: 280px !important; width: 100% !important; }
 ul#galleries > li > a ul.grid li { display: none !important; }
 ul#galleries > li > a ul.grid li:first-child { display: block !important; width: 100% !important; height: 100% !important; }
-ul#galleries > li > a ul.grid li:first-child img {
-  width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; transition: transform 0.6s ease !important;
-}
+ul#galleries > li > a ul.grid li:first-child img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; transition: transform 0.6s ease !important; }
 
-/* 子相册的样式保留 */
-ul#media, main > ul.grid {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; 
-  gap: 25px !important;
-  padding: 20px 0 !important;
-  list-style: none !important;
-  margin: 0 auto !important;
-  max-width: 1100px !important;
-  width: 100% !important;
-  justify-content: center !important;
-}
-
-ul#media > li, main > ul.grid > li {
-  list-style: none !important; margin: 0 !important; padding: 0 !important;
-  border-radius: 12px !important; overflow: hidden !important;
-  background: rgba(255, 255, 255, 0.65) !important; 
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.8) !important;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.07) !important;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important; 
-  height: 250px !important; width: 100% !important; 
-}
-
-ul#media > li > a, main > ul.grid > li > a {
-  display: block !important; width: 100% !important; height: 100% !important;
-}
-ul#media > li img, main > ul.grid > li img {
-  width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; transition: transform 0.6s ease !important;
-}
-
-ul#media > li:hover, main > ul.grid > li:hover {
-  transform: translateY(-6px) scale(1.04) !important; 
-  background: linear-gradient(135deg, rgba(253, 242, 247, 0.9), rgba(232, 244, 255, 0.9)) !important;
-  box-shadow: 0 10px 30px rgba(0, 161, 214, 0.3) !important;
-  border-color: var(--secondary) !important; 
-  z-index: 10 !important;
-}
-ul#media > li:hover img, main > ul.grid > li:hover img {
-  transform: scale(1.08) !important;
-}
+/* 子相册样式 */
+ul#media, main > ul.grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; gap: 25px !important; padding: 20px 0 !important; list-style: none !important; margin: 0 auto !important; max-width: 1100px !important; width: 100% !important; justify-content: center !important; }
+ul#media > li, main > ul.grid > li { list-style: none !important; margin: 0 !important; padding: 0 !important; border-radius: 12px !important; overflow: hidden !important; background: rgba(255, 255, 255, 0.65) !important; backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important; border: 1px solid rgba(255, 255, 255, 0.8) !important; box-shadow: 0 8px 32px rgba(31, 38, 135, 0.07) !important; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important; height: 250px !important; width: 100% !important; }
+ul#media > li > a, main > ul.grid > li > a { display: block !important; width: 100% !important; height: 100% !important; }
+ul#media > li img, main > ul.grid > li img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; transition: transform 0.6s ease !important; }
+ul#media > li:hover, main > ul.grid > li:hover { transform: translateY(-6px) scale(1.04) !important; background: linear-gradient(135deg, rgba(253, 242, 247, 0.9), rgba(232, 244, 255, 0.9)) !important; box-shadow: 0 10px 30px rgba(0, 161, 214, 0.3) !important; border-color: var(--secondary) !important; z-index: 10 !important; }
+ul#media > li:hover img, main > ul.grid > li:hover img { transform: scale(1.08) !important; }
 
 /* 页脚 & 滚动条 */
 footer, .footer { text-align: center !important; padding: 40px 20px 30px !important; color: var(--text-light) !important; font-size: 18px !important; letter-spacing: 1px !important; width: 100% !important; }
@@ -327,3 +174,35 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
   ul#media > li, main > ul.grid > li { height: 160px !important; }
   ul#galleries > li > a ul.grid { height: 200px !important; }
 }
+
+/* =================================================================
+   🎬 终极电影序幕（点击开启 + 纯正黑幕）
+   ================================================================= */
+/* 1. 隐藏的按钮，用来触发 JS */
+#videos::before {
+  content: "🚪 点击进入我的时光相册";
+  position: fixed !important;
+  top: 0; left: 0; width: 100vw !important; height: 100vh !important;
+  background: #0f111a !important; /* 黑底 */
+  color: #FFFFFF !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  font-size: 28px !important;
+  font-weight: bold !important;
+  letter-spacing: 4px !important;
+  z-index: 1000000 !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: transform 1s ease-in-out, opacity 1s ease-in-out !important;
+}
+
+/* 用 JS 给他加上打开状态，实现大幕上拉 */
+#videos.door-open::before {
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 隐藏掉原本的 #videos 播放器，防止它挡着 */
+#videos audio { display: none !important; }
