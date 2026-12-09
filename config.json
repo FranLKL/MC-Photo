@@ -12,5 +12,6 @@
   "css": "./custom.css",
   "footer": "一段冒险，一段故事，一段友情o(*￣▽￣*)ブ",
   "usage-stats": false,
-  "locale": "zh-CN"
+  "locale": "zh-CN",
+  "script": "./custom.js"
 }
