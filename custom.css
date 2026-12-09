@@ -193,7 +193,7 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 终极电影序幕：纯 CSS 自动播放（不再需要 JS）
+   🎬 终极电影序幕：JS 受控版
    ================================================================= */
 body::before {
   content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
@@ -216,13 +216,14 @@ body::before {
   z-index: 100000 !important; 
   pointer-events: none !important;
   
-  /* 🚨 核心修复：默认直接显示，配合动画淡出 */
-  display: flex !important; 
+  /* 默认隐藏 */
+  display: none !important; 
   opacity: 0;
 }
 
-/* 利用 :has 精准只在主页触发 */
-body:has(#galleries > li)::before {
+/* 🚨 核心：只有带着 .play-intro 类名的 body 才会触发动画！ */
+body.play-intro::before {
+  display: flex !important;
   animation: fadeInOutCurtain 4.5s ease-in-out forwards !important;
 }
 
