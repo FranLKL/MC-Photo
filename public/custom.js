@@ -1,9 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
   
-  // 如果已经在这个标签页看过了，就直接结束（为了防止无限循环开盲盒）
-  if (sessionStorage.getItem('introPlayed')) return;
-  sessionStorage.setItem('introPlayed', 'true');
-
   // 1. 准备你的专属台词库
   const quotes = [
     "☄️ 曾经的那个瞬间你还记得吗？",
