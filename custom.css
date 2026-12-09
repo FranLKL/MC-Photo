@@ -193,9 +193,9 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 终极电影序幕：纯 CSS 自动播放（不依赖 JS，完美防重播）
+   🎬 终极电影序幕：闪电极速版（纯 CSS 时间差防御）
    ================================================================= */
-body::before {
+html::after {
   content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
   position: fixed !important;
   top: 0 !important; left: 0 !important;
@@ -213,18 +213,25 @@ body::before {
   letter-spacing: 6px !important;
   white-space: nowrap !important;
   
-  z-index: 100000 !important; 
+  z-index: 9999999 !important; 
   pointer-events: none !important;
   
-  /* 🚨 默认隐藏，通过 :has 精准只在主页触发 */
+  /* 默认隐藏，只有触发才显示 */
   display: none !important; 
   opacity: 0;
 }
 
-/* 利用 :has 精准只在主页触发 */
-body:has(#galleries > li)::before {
+/* 只有在主页时才触发这个动画 */
+body:has(#galleries) html::after {
   display: flex !important;
+  /* 动画总时长 4.5 秒，0% 时出现，100% 时消失 */
   animation: fadeInOutCurtain 4.5s ease-in-out forwards !important;
+}
+
+/* 终极防御：如果页面存在面包屑导航（即你在子相册），绝对不要显示动画 */
+body:has(nav.breadcrumbs) html::after {
+  display: none !important;
+  animation: none !important;
 }
 
 @keyframes fadeInOutCurtain {
