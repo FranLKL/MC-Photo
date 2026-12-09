@@ -216,14 +216,13 @@ body::before {
   z-index: 100000 !important; 
   pointer-events: none !important;
   
-  /* 默认隐藏 */
-  display: none !important; 
+  /* 🚨 核心修复：默认直接显示，配合动画淡出 */
+  display: flex !important; 
   opacity: 0;
 }
 
 /* 利用 :has 精准只在主页触发 */
 body:has(#galleries > li)::before {
-  display: flex !important;
   animation: fadeInOutCurtain 4.5s ease-in-out forwards !important;
 }
 
