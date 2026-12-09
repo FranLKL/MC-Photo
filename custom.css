@@ -193,10 +193,11 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 终极电影序幕：防弹物理隔离版（仅限主页，纯CSS）
+   🎬 终极物理拦截法：纯 CSS 判断 URL 实现“首播”
    ================================================================= */
-/* 利用 body 的伪元素画黑幕，配合 :not 排除子相册 */
-body:not(:has(nav.breadcrumbs))::before {
+   
+/* 1. 默认隐藏，只有满足下面极其苛刻的条件，才显示黑幕 */
+body::before {
   content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
   position: fixed !important;
   top: 0 !important; left: 0 !important;
@@ -217,8 +218,14 @@ body:not(:has(nav.breadcrumbs))::before {
   z-index: 100000 !important; 
   pointer-events: none !important;
   
-  /* 默认可见，立刻启动动画 */
-  opacity: 1;
+  display: none !important; 
+  opacity: 0;
+}
+
+/* 2. 🚨 核心魔法：只有当页面是【主页】（没有面包屑导航），
+      并且【当前URL】不是以 index.html 结尾时（即刚刚输入网址回车）才触发！*/
+body:not(:has(nav.breadcrumbs)):not(:has(a[href="index.html"]:target))::before {
+  display: flex !important;
   animation: fadeInOutCurtain 4.5s ease-in-out forwards !important;
 }
 
