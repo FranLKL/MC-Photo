@@ -193,43 +193,32 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 终极电影序幕：JS 会话记忆版
+   🎬 JS 动态创建的黑幕样式
    ================================================================= */
-body::before {
-  content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
+#intro-overlay {
   position: fixed !important;
   top: 0 !important; left: 0 !important;
   width: 100vw !important; height: 100vh !important;
   background: #0d0e15 !important;
-  
-  color: #FFFFFF !important; 
-  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important;
-  
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
+  z-index: 9999999 !important;
+  pointer-events: none !important;
+  transition: transform 1s ease-in-out, opacity 1s ease-in-out !important;
+}
+
+#intro-overlay span {
+  color: #FFFFFF !important;
   font-size: clamp(24px, 5vw, 48px) !important;
   font-weight: 800 !important;
   letter-spacing: 6px !important;
+  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important;
+  font-family: 'ZCOOL KuaiLe', sans-serif !important;
   white-space: nowrap !important;
-  
-  z-index: 100000 !important; 
-  pointer-events: none !important;
-  
-  /* 默认隐藏 */
-  display: none !important; 
-  opacity: 0;
 }
 
-/* 只有带 .play-intro 类名时才触发 */
-body.play-intro::before {
-  display: flex !important;
-  animation: fadeInOutCurtain 4.5s ease-in-out forwards !important;
-}
-
-@keyframes fadeInOutCurtain {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  70% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
+#intro-overlay.fade-out {
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
 }
