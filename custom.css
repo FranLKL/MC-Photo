@@ -8,7 +8,7 @@
     font-style: normal;
 }
 
-/* ============== 提瓦特星空 · 物理隔离终极神仙版 ============== */
+/* ============== 提瓦特星空 · 终极物理封印版 ============== */
 :root {
   --primary: #FB7299;
   --secondary: #00A1D6;
@@ -51,14 +51,14 @@ html::before {
 }
 
 /* =================================================================
-   🚨 提瓦特影院大门：固定双图轮播（强行压低层级）
+   🚨 提瓦特影院大门：固定双图轮播（完美压低层级）
    ================================================================= */
 html::after {
   content: '' !important;
   position: fixed !important; 
   top: 0 !important; left: 0 !important;
   width: 100vw !important; height: 380px !important;
-  z-index: -2 !important; /* 极其靠底 */
+  z-index: -2 !important; 
   pointer-events: none !important;
   background-image: url('https://cdn.jsdelivr.net/gh/FranLKL/MC-Photo@master/banner1.jpg') !important;
   background-size: cover !important;
@@ -72,7 +72,7 @@ body::after {
   position: fixed !important; 
   top: 0 !important; left: 0 !important;
   width: 100vw !important; height: 380px !important;
-  z-index: -1 !important; /* 比 banner1 高一点，比卡片低 */
+  z-index: -1 !important; 
   pointer-events: none !important;
   background-image: url('https://cdn.jsdelivr.net/gh/FranLKL/MC-Photo@master/banner2.jpg') !important;
   background-size: cover !important;
@@ -89,7 +89,7 @@ body::after {
 }
 
 /* =================================================================
-   🔥🔥🔥 核心布局（卡片层拔高）
+   🔥🔥🔥 核心布局
    ================================================================= */
 body {
   display: flex !important;
@@ -100,7 +100,7 @@ body {
   background: transparent !important;
   margin: 0 !important;
   padding: 0 !important; 
-  z-index: 10 !important; /* 保证 body 内的内容不低于背景 */
+  z-index: 10 !important; 
 }
 
 header {
@@ -149,7 +149,7 @@ a.breadcrumb-item:hover { background: var(--primary) !important; color: #FFFFFF 
 nav.breadcrumbs { color: var(--text-light) !important; }
 
 /* =================================================================
-   🎯 卡片列表与欢迎语（物理级最高层）
+   🎯 卡片列表与欢迎语
    ================================================================= */
 ul#galleries { margin-top: 20px !important; display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 30px !important; padding: 0 !important; list-style: none !important; max-width: 1100px !important; margin-left: auto !important; margin-right: auto !important; position: relative !important; z-index: 999 !important; }
 ul#galleries::before {
@@ -193,32 +193,38 @@ footer, .footer { text-align: center !important; padding: 40px 20px 30px !import
 }
 
 /* =================================================================
-   🎬 JS 动态创建的黑幕样式
+   🎬 终极电影序幕：防弹物理隔离版（仅限主页，纯CSS）
    ================================================================= */
-#intro-overlay {
+/* 利用 body 的伪元素画黑幕，配合 :not 排除子相册 */
+body:not(:has(nav.breadcrumbs))::before {
+  content: "☄️ 曾经的那个瞬间你还记得吗？" !important;
   position: fixed !important;
   top: 0 !important; left: 0 !important;
   width: 100vw !important; height: 100vh !important;
   background: #0d0e15 !important;
+  
+  color: #FFFFFF !important; 
+  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important;
+  
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  z-index: 9999999 !important;
-  pointer-events: none !important;
-  transition: transform 1s ease-in-out, opacity 1s ease-in-out !important;
-}
-
-#intro-overlay span {
-  color: #FFFFFF !important;
   font-size: clamp(24px, 5vw, 48px) !important;
   font-weight: 800 !important;
   letter-spacing: 6px !important;
-  text-shadow: 0 0 20px rgba(251, 114, 153, 0.8) !important;
-  font-family: 'ZCOOL KuaiLe', sans-serif !important;
   white-space: nowrap !important;
+  
+  z-index: 100000 !important; 
+  pointer-events: none !important;
+  
+  /* 默认可见，立刻启动动画 */
+  opacity: 1;
+  animation: fadeInOutCurtain 4.5s ease-in-out forwards !important;
 }
 
-#intro-overlay.fade-out {
-  transform: translateY(-100%) !important;
-  opacity: 0 !important;
+@keyframes fadeInOutCurtain {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
 }
